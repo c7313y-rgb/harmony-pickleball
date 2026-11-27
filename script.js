@@ -1,0 +1,3 @@
+'use strict';
+const scenes={friends:['いつもの週末に、はじめてのラリー。','友人同士で一緒に参加。打ち方を覚えたら、ペアを組んで小さなゲームを。帰り道にも話したくなる体験を目指します。'],restart:['ひさしぶりの運動を、自分のペースで。','まずはゆっくりしたラリーから。足に合うシューズを試しながら、無理のないペースで体を動かす楽しさを見つけましょう。'],team:['肩書きを離れて、ひとつのチームに。','いつもの仕事仲間と、コートで新しい交流を。声を掛け合い、小さな成功を喜び合う、そんな体験を目指します。']};
+document.querySelectorAll('[data-scene]').forEach(button=>button.addEventListener('click',()=>{const content=scenes[button.dataset.scene];document.querySelectorAll('[data-scene]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});document.getElementById('scene-title').textContent=content[0];document.getElementById('scene-body').textContent=content[1];}));
